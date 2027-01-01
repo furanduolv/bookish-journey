@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>书海识类 · 小说种类分类与个性化推荐助手</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">书</div>
+      <div>
+        <h1>书海识类</h1>
+        <p>小说种类分类与个性化推荐助手</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="top-status">
+        <span id="modelStatus" class="pill muted">模型加载中…</span>
+        <span id="llmStatus" class="pill muted">大模型状态…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-head">
+        <span class="sidebar-title">功能导航</span>
+        <button id="sidebarToggle" class="sidebar-collapse" type="button" aria-controls="sidebar" aria-expanded="true" title="收起侧栏" aria-label="收起侧栏">«</button>
+      </div>
+      <div class="sidebar-rail" aria-label="侧栏导航">
+        <button class="rail-btn" data-target="sec-overview" type="button">概览</button>
+        <button class="rail-btn" data-target="sec-examples" type="button">示例</button>
+        <button class="rail-btn" data-target="sec-settings" type="button">设置</button>
+        <button class="rail-btn" data-target="sec-eval" type="button">评测</button>
+      </div>
+      <div class="sidebar-sections">
+        <section class="card sidebar-card collapsed" id="sec-overview">
+          <div class="card-head">
+            <h2>数据概览</h2>
+            <button class="card-toggle" type="button" aria-expanded="false" aria-controls="body-overview">›</button>
+          </div>
+          <div class="card-body" id="body-overview">
+            <div class="stats">
+              <div><b id="statGenres">--</b><span>类型</span></div>
+              <div><b id="statBooks">--</b><span>小说</span></div>
+              <div><b id="statChars">--</b><span>平均简介字数</span></div>
+              <div><b id="statF1">--</b><span id="statF1Label">分类 Macro-F1</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card sidebar-card collapsed" id="sec-examples">
+          <div class="card-head">
+            <h2>示例需求</h2>
+            <button class="card-toggle" type="button" aria-expanded="false" aria-controls="body-examples">›</button>
+          </div>
+          <div class="card-body" id="body-examples">
+            <div id="examples" class="examples"></div>
+          </div>
+        </section>
+
+        <section class="card sidebar-card collapsed" id="sec-settings">
+          <div class="card-head">
+            <h2>推荐设置</h2>
+            <button class="card-toggle" type="button" aria-expanded="false" aria-controls="body-settings">›</button>
+          </div>
+          <div class="card-body" id="body-settings">
+            <label class="field">推荐策略
+              <select id="mode">
+                <option value="genre_aware">智能推荐（按类型过滤）</option>
+                <option value="keyword_only">关键词检索（不限定类型）</option>
+              </select>
+            </label>
+            <label class="field">返回条数
+              <span class="range-row"><input id="topK" type="range" min="1" max="8" value="5"><b id="topKVal">5</b></span>
+            </label>
+            <label class="checkbox"><input type="checkbox" id="useLLM"> 用大模型润色推荐理由（未配置时自动使用模板）</label>
+          </div>
+        </section>
+
+        <section class="card sidebar-card collapsed" id="sec-eval">
+          <div class="card-head">
+            <h2>评测结果</h2>
+            <button class="card-toggle" type="button" aria-expanded="false" aria-controls="body-eval">›</button>
+          </div>
+          <div class="card-body" id="body-eval">
+            <img class="chart" src="/charts/classification_metrics.png" alt="分类模型对比" onerror="this.style.display='none'">
+            <p id="evalText" class="hint">加载中…</p>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <section class="main">
+      <div class="tabs">
+        <button class="tab active" data-tab="recommend" type="button">找书</button>
+        <button class="tab" data-tab="classify" type="button">分类</button>
+      </div>
+
+      <div id="panel-recommend" class="tab-panel">
+        <div class="card chat-card">
+          <div class="chat-head">
+            <div>
+              <h2>告诉我你想看什么</h2>
+              <p class="sub">我会先抓取关键词，再结合类型、标签、简介和榜单热度，用一段对话式回答说明推荐理由。</p>
+            </div>
+            <span id="answerBadge" class="pill muted">等待需求</span>
+          </div>
+
+          <div id="messages" class="messages">
+            <div class="welcome">
+              <div class="welcome-icon">书</div>
+              <div>
+                <h3>你好，我是书海识类</h3>
+                <p>可以直接说你想看的类型和偏好，例如「轻松搞笑的玄幻文，最好有御兽和系统」。我会先提取关键词，再用一段话告诉你推荐哪几本、为什么推荐。</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="askForm" class="composer">
+            <textarea id="question" rows="2" placeholder="例如：我想看轻松搞笑、节奏快的都市文，最好有系统和异能……"></textarea>
+            <button id="sendBtn" type="submit">找书</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="panel-classify" class="tab-panel hidden">
+        <div class="card">
+          <div class="chat-head">
+            <div>
+              <h2>小说类型识别</h2>
+              <p class="sub">输入书名和简介，对比 TF-IDF 基线与 BERT 预训练模型。</p>
+            </div>
+            <span id="classifyBadge" class="pill muted">等待输入</span>
+          </div>
+          <textarea id="classifyText" class="classify-text" rows="6" placeholder="书名：……&#10;简介：……"></textarea>
+          <div class="classify-actions">
+            <div id="classifySamples" class="samples"></div>
+            <button id="classifyBtn" class="primary-btn" type="button">开始分类</button>
+          </div>
+          <div id="classifyResult" class="classify-result"></div>
+        </div>
+      </div>
+
+      <div class="card history-card">
+        <div class="chat-head">
+          <h2>最近记录</h2>
+          <span class="hint">保存在本地 history.db</span>
+        </div>
+        <div id="history" class="history"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

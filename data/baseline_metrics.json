@@ -1,0 +1,50 @@
+{
+  "model": "TF-IDF(char 1-3) + LogisticRegression",
+  "best_C": 2.0,
+  "best_val_macro_f1": 0.5646,
+  "test_accuracy": 0.5403,
+  "test_macro_f1": 0.5577,
+  "test_weighted_f1": 0.5376,
+  "train_size": 514,
+  "trainval_size": 622,
+  "test_size": 124,
+  "test_model_trained_on": "train",
+  "deployed_model_trained_on": "train+val",
+  "cv_mean_accuracy": 0.5847,
+  "cv_std_accuracy": 0.0598,
+  "cv_mean_macro_f1": 0.5771,
+  "cv_std_macro_f1": 0.0525,
+  "tuning": [
+    {
+      "C": 0.25,
+      "val_accuracy": 0.5926,
+      "val_macro_f1": 0.5507
+    },
+    {
+      "C": 0.5,
+      "val_accuracy": 0.5926,
+      "val_macro_f1": 0.5512
+    },
+    {
+      "C": 1.0,
+      "val_accuracy": 0.5926,
+      "val_macro_f1": 0.5539
+    },
+    {
+      "C": 2.0,
+      "val_accuracy": 0.6019,
+      "val_macro_f1": 0.5646
+    },
+    {
+      "C": 4.0,
+      "val_accuracy": 0.5926,
+      "val_macro_f1": 0.5575
+    },
+    {
+      "C": 8.0,
+      "val_accuracy": 0.5926,
+      "val_macro_f1": 0.5611
+    }
+  ],
+  "inference_ms_per_item": 0.2033
+}

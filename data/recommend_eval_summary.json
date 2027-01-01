@@ -1,0 +1,56 @@
+{
+  "num_queries": 117,
+  "top_k": 5,
+  "modes": [
+    {
+      "mode": "genre_only",
+      "num_queries": 117,
+      "genre_precision5": 1.0,
+      "tag_match5": 0.3778,
+      "precision5": 0.3778,
+      "recall5": 0.0935,
+      "hit5": 0.7521,
+      "mrr": 0.494,
+      "ndcg5": 0.3723,
+      "latency_ms": 1.0577
+    },
+    {
+      "mode": "tfidf_only",
+      "num_queries": 117,
+      "genre_precision5": 0.3829,
+      "tag_match5": 0.9521,
+      "precision5": 0.3675,
+      "recall5": 0.116,
+      "hit5": 0.7094,
+      "mrr": 0.5537,
+      "ndcg5": 0.3911,
+      "latency_ms": 6.043
+    },
+    {
+      "mode": "keyword_only",
+      "num_queries": 117,
+      "genre_precision5": 0.3949,
+      "tag_match5": 0.9658,
+      "precision5": 0.3846,
+      "recall5": 0.1223,
+      "hit5": 0.7179,
+      "mrr": 0.5585,
+      "ndcg5": 0.4052,
+      "latency_ms": 5.0153
+    },
+    {
+      "mode": "genre_aware",
+      "num_queries": 117,
+      "genre_precision5": 1.0,
+      "tag_match5": 0.9248,
+      "precision5": 0.9248,
+      "recall5": 0.3397,
+      "hit5": 1.0,
+      "mrr": 0.9915,
+      "ndcg5": 0.9474,
+      "latency_ms": 1.2789
+    }
+  ],
+  "relevance": "same genre and at least one shared query tag; source book excluded",
+  "note": "Queries are generated from test-set books; candidates are all books."
+}

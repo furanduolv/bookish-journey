@@ -1,0 +1,49 @@
+{
+  "model": "uer/chinese_roberta_L-8_H-512",
+  "max_length": 256,
+  "epochs": 6,
+  "batch_size": 16,
+  "learning_rate": 5e-05,
+  "use_fp16": false,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "test_accuracy_mean": 0.5538,
+  "test_accuracy_std": 0.0203,
+  "test_macro_f1_mean": 0.5533,
+  "test_macro_f1_std": 0.0181,
+  "test_weighted_f1_mean": 0.523,
+  "test_weighted_f1_std": 0.0192,
+  "per_seed": [
+    {
+      "seed": 42,
+      "test_accuracy": 0.5565,
+      "test_macro_f1": 0.5435,
+      "test_weighted_f1": 0.5209,
+      "train_sec": 36.3,
+      "trainable_parameters": 36570125,
+      "inference_ms_per_item": 25.881,
+      "best_checkpoint": "D:\\曾志雄\\deepseek-harness\\default-workspace\\novel-genre-assistant\\models\\bert-genre-seed42\\checkpoint-198",
+      "best_metric": 0.5482855640638984
+    },
+    {
+      "seed": 43,
+      "test_accuracy": 0.5726,
+      "test_macro_f1": 0.5742,
+      "test_weighted_f1": 0.5432,
+      "train_sec": 34.9
+    },
+    {
+      "seed": 44,
+      "test_accuracy": 0.5323,
+      "test_macro_f1": 0.5423,
+      "test_weighted_f1": 0.5049,
+      "train_sec": 38.9
+    }
+  ],
+  "inference_ms_per_item": 25.881,
+  "trainable_parameters": 36570125,
+  "note": "Test split used only for final evaluation; validation used for early stopping."
+}
